@@ -6,11 +6,11 @@ import (
 )
 
 func ApplyingFont(ou string) string {
-	fn, err := os.ReadFile("fonts/thinkertoy.txt")
+	fn, err := os.ReadFile("fonts/standard.txt")
 	if err != nil {
 		return ""
 	}
-	if strings.ReplaceAll(ou, "\\n", "") == "" { // "" {"",""}
+	if strings.ReplaceAll(ou, "\\n", "") == "" {
 		ou = ou[2:]
 	}
 
@@ -20,6 +20,20 @@ func ApplyingFont(ou string) string {
 		start := (i - 32) * 9
 		char := rune(i) // rune i= rune(32 + (i - 32))
 		rows := lines[start : start+8]
+		if char == ' ' {
+			maxLen := 0
+			for _, row := range rows {
+				if len(row) > maxLen {
+					maxLen = len(row) //the length of the longest row
+				}
+			}
+			// 2 have the same length
+			for j := range rows {
+				for len(rows[j]) < maxLen {
+					rows[j] += " " // if this row has a length< the longest row : keep adding spaces until u reache it
+				}
+			}
+		}
 		f[char] = rows
 	}
 	res := ""
@@ -38,5 +52,6 @@ func ApplyingFont(ou string) string {
 			res += "\n"
 		}
 	}
+
 	return res
 }
